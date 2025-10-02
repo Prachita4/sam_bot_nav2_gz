@@ -1,0 +1,267 @@
+<?xml version="1.0" ?>
+
+<sdf version="1.8">
+  <world name="collision_test">
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name="model_velocity_commands" filename="libignition-gazebo-model-velocity-commands-system.so"/>
+
+    <plugin name='ignition::gazebo::systems::Physics' filename='ignition-gazebo-physics-system'/>
+    <plugin name='ignition::gazebo::systems::UserCommands' filename='ignition-gazebo-user-commands-system'/>
+    <plugin name='ignition::gazebo::systems::SceneBroadcaster' filename='ignition-gazebo-scene-broadcaster-system'/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    
+    <plugin filename="libignition-gazebo-contact-system.so" name="ignition::gazebo::systems::Contact">
+    </plugin>
+    <scene>
+      <ambient>1.0 1.0 1.0</ambient>
+      <background>0.8 0.8 0.8</background>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.94 0.90 0.81 1</ambient>
+            <diffuse>0.94 0.90 0.81 1</diffuse>
+            <specular>1 1 1 0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- A camera sensor that looks straight down on the map. -->
+    <model name="sky_cam">
+      <static>true</static>
+      <link name="camera_link">
+        <pose>0 0 10 1.57 1.57 0</pose>
+        <sensor name="sky_cam" type="camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image>
+              <width>1024</width>
+              <height>768</height>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>1</update_rate>
+          <visualize>true</visualize>
+          <topic>sky_cam</topic>
+        </sensor>
+      </link>
+    </model>
+
+    <include>
+  <uri>https://fuel.gazebosim.org/1.0/MovAi/models/Warehouse</uri>
+  <pose>4 6 -0.5 0 0 0</pose>
+</include>
+
+
+
+
+
+
+
+<include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_1</name>
+      <pose>2 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_2</name>
+      <pose>3 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_3</name>
+      <pose>4 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_4</name>
+      <pose>5 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_5</name>
+      <pose>6 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_6</name>
+      <pose>7 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_7</name>
+      <pose>8 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_8</name>
+      <pose>9 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_9</name>
+      <pose>10 1.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+      <name>cardboard_box_10</name>
+      <pose>11 1.5 0 0 0 0</pose>
+    </include>
+    
+    <!-- Second row of Cardboard Boxes behind the original row (y=0.5) -->
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_11</name>
+  <pose>2 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_12</name>
+  <pose>3 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_13</name>
+  <pose>4 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_14</name>
+  <pose>5 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_15</name>
+  <pose>6 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_16</name>
+  <pose>7 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_17</name>
+  <pose>8 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_18</name>
+  <pose>9 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_19</name>
+  <pose>10 0.5 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/german/models/Cardboard Box</uri>
+  <name>cardboard_box_20</name>
+  <pose>11 0.5 0 0 0 0</pose>
+</include>
+
+    
+    
+    <!-- Gray Square Shelves: fixed straight row -->
+<!-- SquareShelf: Gray shelves placed first in a line -->
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/SquareShelf</uri>
+  <name>square_shelf_1</name>
+  <pose>2 9 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/SquareShelf</uri>
+  <name>square_shelf_2</name>
+  <pose>4.5 9 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/SquareShelf</uri>
+  <name>square_shelf_3</name>
+  <pose>7 9 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/SquareShelf</uri>
+  <name>square_shelf_4</name>
+  <pose>9.5 9 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/SquareShelf</uri>
+  <name>square_shelf_5</name>
+  <pose>12 9 0 0 0 0</pose>
+</include>
+
+<!-- MovAi warehouse shelves placed continuing the same line -->
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/MovAi/models/shelf</uri>
+  <name>shelf_1</name>
+  <pose>14.5 9 0 0 0 0</pose>
+</include>
+<include>
+  <uri>https://fuel.gazebosim.org/1.0/MovAi/models/shelf</uri>
+  <name>shelf_2</name>
+  <pose>17 9 0 0 0 0</pose>
+</include>
+
+
+ <include>
+  <uri>https://fuel.gazebosim.org/1.0/emil01/models/Panda arm - Fortress merge include demo</uri>
+  <name>panda_arm</name>
+  <pose>1.2 1.5 0 0 0 0</pose> <!-- x, y, z, roll, pitch, yaw -->
+</include>
+
+
+
+
+
+
+
+
+
+    
+    
+    
+  </world>
+</sdf>
